@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transformações CSS</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 20px;
+      color: white;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 30px;
+      font-size: 2.5em;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    }
+
+    .demo-area {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 40px;
+      margin-bottom: 30px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+    }
+
+    .stage {
+      width: 100%;
+      height: 400px;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 15px;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 30px;
+      box-shadow: inset 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    .reference-box {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 100px;
+      height: 100px;
+      border: 2px dashed #ccc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #999;
+      font-size: 12px;
+    }
+
+    .transform-box {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      margin-left: -50px;
+      margin-top: -50px;
+      width: 100px;
+      height: 100px;
+      background: linear-gradient(135deg, #ff6b9d 0%, #c06c84 100%);
+      border: 3px solid #fff;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      color: white;
+      font-size: 18px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+      transition: transform 0.3s ease;
+    }
+
+    .controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .control-group {
+      background: rgba(255, 255, 255, 0.15);
+      padding: 20px;
+      border-radius: 12px;
+      backdrop-filter: blur(5px);
+    }
+
+    .control-group h3 {
+      margin-bottom: 15px;
+      font-size: 1.2em;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .control-item {
+      margin-bottom: 15px;
+    }
+
+    .control-item label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      height: 8px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.3);
+      outline: none;
+      -webkit-appearance: none;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: white;
+      cursor: pointer;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: white;
+      cursor: pointer;
+      border: none;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+    }
+
+    .value-display {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: bold;
+      margin-left: 10px;
+    }
+
+    .code-display {
+      background: #2d2d2d;
+      color: #f8f8f2;
+      padding: 20px;
+      border-radius: 10px;
+      font-family: 'Courier New', monospace;
+      font-size: 14px;
+      overflow-x: auto;
+      margin-top: 20px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+
+    .code-display code {
+      color: #a6e22e;
+    }
+
+    .reset-btn {
+      background: linear-gradient(135deg, #ff6b9d 0%, #c06c84 100%);
+      color: white;
+      border: none;
+      padding: 12px 30px;
+      border-radius: 25px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      transition: transform 0.2s, box-shadow 0.2s;
+      margin-top: 20px;
+      width: 100%;
+    }
+
+    .reset-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+    }
+
+    .reset-btn:active {
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🎨 Funções de Transformação CSS</h1>
+    
+    <div class="demo-area">
+      <div class="stage">
+        <div class="reference-box">Posição Original</div>
+        <div class="transform-box" id="box">Transform</div>
+      </div>
+
+      <div class="controls">
+        <div class="control-group">
+          <h3>📍 Translate (Movimento)</h3>
+          <div class="control-item">
+            <label>TranslateX: <span class="value-display" id="txValue">0px</span></label>
+            <input type="range" id="translateX" min="-200" max="200" value="0">
+          </div>
+          <div class="control-item">
+            <label>TranslateY: <span class="value-display" id="tyValue">0px</span></label>
+            <input type="range" id="translateY" min="-150" max="150" value="0">
+          </div>
+        </div>
+
+        <div class="control-group">
+          <h3>🔄 Rotate (Rotação)</h3>
+          <div class="control-item">
+            <label>Ângulo: <span class="value-display" id="rotValue">0deg</span></label>
+            <input type="range" id="rotate" min="-180" max="180" value="0">
+          </div>
+        </div>
+
+        <div class="control-group">
+          <h3>📏 Scale (Escala)</h3>
+          <div class="control-item">
+            <label>ScaleX: <span class="value-display" id="sxValue">1</span></label>
+            <input type="range" id="scaleX" min="0.1" max="3" step="0.1" value="1">
+          </div>
+          <div class="control-item">
+            <label>ScaleY: <span class="value-display" id="syValue">1</span></label>
+            <input type="range" id="scaleY" min="0.1" max="3" step="0.1" value="1">
+          </div>
+        </div>
+
+        <div class="control-group">
+          <h3>🔀 Skew (Inclinação)</h3>
+          <div class="control-item">
+            <label>SkewX: <span class="value-display" id="skxValue">0deg</span></label>
+            <input type="range" id="skewX" min="-45" max="45" value="0">
+          </div>
+          <div class="control-item">
+            <label>SkewY: <span class="value-display" id="skyValue">0deg</span></label>
+            <input type="range" id="skewY" min="-45" max="45" value="0">
+          </div>
+        </div>
+      </div>
+
+      <button class="reset-btn" onclick="resetTransforms()">↻ Resetar Transformações</button>
+
+      <div class="code-display">
+        <strong>CSS Gerado:</strong><br><br>
+        <code>transform: <span id="codeOutput">none;</span></code>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const box = document.getElementById('box');
+    const codeOutput = document.getElementById('codeOutput');
+
+    const controls = {
+      translateX: { el: document.getElementById('translateX'), value: document.getElementById('txValue'), unit: 'px' },
+      translateY: { el: document.getElementById('translateY'), value: document.getElementById('tyValue'), unit: 'px' },
+      rotate: { el: document.getElementById('rotate'), value: document.getElementById('rotValue'), unit: 'deg' },
+      scaleX: { el: document.getElementById('scaleX'), value: document.getElementById('sxValue'), unit: '' },
+      scaleY: { el: document.getElementById('scaleY'), value: document.getElementById('syValue'), unit: '' },
+      skewX: { el: document.getElementById('skewX'), value: document.getElementById('skxValue'), unit: 'deg' },
+      skewY: { el: document.getElementById('skewY'), value: document.getElementById('skyValue'), unit: 'deg' }
+    };
+
+    function updateTransform() {
+      const tx = controls.translateX.el.value;
+      const ty = controls.translateY.el.value;
+      const rot = controls.rotate.el.value;
+      const sx = controls.scaleX.el.value;
+      const sy = controls.scaleY.el.value;
+      const skx = controls.skewX.el.value;
+      const sky = controls.skewY.el.value;
+
+      // Atualizar displays de valores
+      controls.translateX.value.textContent = tx + 'px';
+      controls.translateY.value.textContent = ty + 'px';
+      controls.rotate.value.textContent = rot + 'deg';
+      controls.scaleX.value.textContent = sx;
+      controls.scaleY.value.textContent = sy;
+      controls.skewX.value.textContent = skx + 'deg';
+      controls.skewY.value.textContent = sky + 'deg';
+
+      // Construir transformação
+      const transforms = [];
+      if (tx != 0 || ty != 0) transforms.push(`translate(${tx}px, ${ty}px)`);
+      if (rot != 0) transforms.push(`rotate(${rot}deg)`);
+      if (sx != 1 || sy != 1) transforms.push(`scale(${sx}, ${sy})`);
+      if (skx != 0 || sky != 0) transforms.push(`skew(${skx}deg, ${sky}deg)`);
+
+      const transformString = transforms.length > 0 ? transforms.join(' ') : 'none';
+      
+      box.style.transform = transformString;
+      codeOutput.textContent = transformString + ';';
+    }
+
+    function resetTransforms() {
+      controls.translateX.el.value = 0;
+      controls.translateY.el.value = 0;
+      controls.rotate.el.value = 0;
+      controls.scaleX.el.value = 1;
+      controls.scaleY.el.value = 1;
+      controls.skewX.el.value = 0;
+      controls.skewY.el.value = 0;
+      updateTransform();
+    }
+
+    // Event listeners
+    Object.values(controls).forEach(control => {
+      control.el.addEventListener('input', updateTransform);
+    });
+
+    // Inicializar
+    updateTransform();
+  </script>
+</body>
+</html>
